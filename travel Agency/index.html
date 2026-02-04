@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLust - Travel Agency</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #ff6b6b;
+            --dark-color: #1a1a1a;
+            --light-color: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: white !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            color: var(--dark-color) !important;
+            margin-left: 1.5rem;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 102, 204, 0.4), rgba(0, 102, 204, 0.4)), 
+                        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=600&fit=crop') center/cover;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-btn {
+            background-color: var(--secondary-color);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .hero-btn:hover {
+            background-color: #ff5252;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Destinations Section */
+        .destinations-section {
+            padding: 80px 0;
+            background-color: var(--light-color);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .destination-card-body {
+            padding: 1.5rem;
+        }
+
+        .destination-card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .destination-card-text {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .learn-more-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+        }
+
+        .learn-more-btn:hover {
+            background-color: #0052a3;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Tours Section */
+        .tours-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .accordion-button {
+            background-color: #f8f9fa;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .accordion-button:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(0, 102, 204, 0.25);
+        }
+
+        .accordion-body {
+            padding: 1.5rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .view-details-link {
+            color: var(--primary-color);
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .view-details-link:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background-color: var(--light-color);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25);
+        }
+
+        .submit-btn {
+            background-color: var(--secondary-color);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 2rem;
+            width: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #ff5252;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .social-icons a {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin: 0 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                height: 400px;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-link {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-globe"></i> WanderLust
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#destinations">Destinations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tours">Tours</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Explore the World</h1>
+            <p>Discover unforgettable journeys across the globe</p>
+            <button class="btn hero-btn" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations-section" id="destinations">
+        <div class="container">
+            <h2 class="section-title">Popular Destinations</h2>
+            <div class="row g-4">
+                <!-- Destination 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=300&fit=crop" alt="Paris">
+                        <div class="destination-card-body">
+                            <h5 class="destination-card-title">Paris, France</h5>
+                            <p class="destination-card-text">
+                                Experience the magic of the City of Light with its iconic landmarks, world-class cuisine, 
+                                and romantic atmosphere.
+                            </p>
+                            <a href="#" class="learn-more-btn">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop" alt="Japan">
+                        <div class="destination-card-body">
+                            <h5 class="destination-card-title">Tokyo, Japan</h5>
+                            <p class="destination-card-text">
+                                Immerse yourself in the blend of ancient tradition and cutting-edge modernity in Japan's 
+                                vibrant capital.
+                            </p>
+                            <a href="#" class="learn-more-btn">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop" alt="Bali">
+                        <div class="destination-card-body">
+                            <h5 class="destination-card-title">Bali, Indonesia</h5>
+                            <p class="destination-card-text">
+                                Relax on pristine beaches and explore ancient temples in this tropical paradise perfect 
+                                for adventure seekers.
+                            </p>
+                            <a href="#" class="learn-more-btn">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tours Section -->
+    <section class="tours-section" id="tours">
+        <div class="container">
+            <h2 class="section-title">Featured Tour Packages</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="toursAccordion">
+                        <!-- Tour Package 1 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#tour1">
+                                    <i class="fas fa-plane me-2"></i> European Classics: 10 Days
+                                </button>
+                            </h2>
+                            <div id="tour1" class="accordion-collapse collapse show" data-bs-parent="#toursAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        <strong>Tour Highlights:</strong> Paris, Amsterdam, Berlin, and Prague
+                                    </p>
+                                    <p>
+                                        Experience the best of Europe with our 10-day tour covering iconic cities, 
+                                        historical landmarks, world-renowned museums, and authentic European cuisine. 
+                                        This all-inclusive package includes accommodation, guided tours, and breakfast daily.
+                                    </p>
+                                    <p>
+                                        <strong>Price:</strong> From $1,999 per person <br>
+                                        <strong>Duration:</strong> 10 days / 9 nights
+                                    </p>
+                                    <a href="#" class="view-details-link">
+                                        <i class="fas fa-arrow-right me-2"></i>View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tour Package 2 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tour2">
+                                    <i class="fas fa-sun me-2"></i> Tropical Paradise: 7 Days
+                                </button>
+                            </h2>
+                            <div id="tour2" class="accordion-collapse collapse" data-bs-parent="#toursAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        <strong>Tour Highlights:</strong> Bali beaches, Ancient temples, Water sports
+                                    </p>
+                                    <p>
+                                        Escape to paradise with our 7-day Bali getaway. Relax on pristine beaches, explore 
+                                        sacred temples, enjoy water sports, and indulge in authentic Indonesian spa treatments. 
+                                        Package includes beachfront resort, meals, and all activities.
+                                    </p>
+                                    <p>
+                                        <strong>Price:</strong> From $1,299 per person <br>
+                                        <strong>Duration:</strong> 7 days / 6 nights
+                                    </p>
+                                    <a href="#" class="view-details-link">
+                                        <i class="fas fa-arrow-right me-2"></i>View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tour Package 3 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tour3">
+                                    <i class="fas fa-mountain me-2"></i> Asian Adventure: 14 Days
+                                </button>
+                            </h2>
+                            <div id="tour3" class="accordion-collapse collapse" data-bs-parent="#toursAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        <strong>Tour Highlights:</strong> Bangkok, Kyoto, Singapore, Cultural experiences
+                                    </p>
+                                    <p>
+                                        Embark on an incredible 14-day journey through Southeast Asia and Japan. Experience 
+                                        vibrant markets, stunning temples, modern cities, and centuries-old traditions. This 
+                                        comprehensive tour includes all transportation, luxury accommodations, and guided experiences.
+                                    </p>
+                                    <p>
+                                        <strong>Price:</strong> From $2,899 per person <br>
+                                        <strong>Duration:</strong> 14 days / 13 nights
+                                    </p>
+                                    <a href="#" class="view-details-link">
+                                        <i class="fas fa-arrow-right me-2"></i>View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Plan Your Journey</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="contact-form">
+                        <form>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="destination" class="form-label">Destination of Interest</label>
+                                <select class="form-control" id="destination" required>
+                                    <option value="">Select a destination...</option>
+                                    <option value="paris">Paris, France</option>
+                                    <option value="tokyo">Tokyo, Japan</option>
+                                    <option value="bali">Bali, Indonesia</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" placeholder="Tell us about your travel preferences and budget" required></textarea>
+                            </div>
+                            <button type="submit" class="btn submit-btn">Send Inquiry</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 WanderLust Travel Agency. All rights reserved.</p>
+                <p>Your journey begins here. Explore the world with confidence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: var(--primary-color); color: white;">
+                    <h5 class="modal-title">Quick Booking</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="bookName" class="form-label">Your Name</label>
+                            <input type="text" class="form-control" id="bookName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="bookEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookDest" class="form-label">Destination</label>
+                            <select class="form-control" id="bookDest" required>
+                                <option value="">Select destination</option>
+                                <option value="paris">Paris</option>
+                                <option value="tokyo">Tokyo</option>
+                                <option value="bali">Bali</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookDate" class="form-label">Preferred Travel Date</label>
+                            <input type="date" class="form-control" id="bookDate" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn" style="background-color: var(--secondary-color); color: white; font-weight: bold;">Book Tour</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
